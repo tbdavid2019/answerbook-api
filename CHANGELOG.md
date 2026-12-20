@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v1.0.5] - 2026-12-20
+
+### Added (新增)
+- **Swagger `/doc` 補齊全部 75 個指數與 159 個 KV 路由**:
+  - 同步 `stock-index-api` 之 `indices.json`，補齊先前缺少的 115 條 `Market Data` OpenAPI 路由：
+    - 全球與台股別名：`/NASDAQ100`、`/DOWJONES`、`/NDX`、`/DJI`、`/SOXX`、`/S&P500`、`/TSE`、`/ALL_TW`、`/UK100`、`/SX5E`、`/006201`。
+    - 52 檔新增納管之 MOPS 台股 ETF（含 `<code>` 與 `TW<code>`，如 `/0052`、`/0053`、`/0055`、`/006208`、`/00922`、`/00934`、`/009816` 等）。
+  - OpenAPI `info.version` 升級為 `1.1.0`。
+
 ## [v1.0.4] - 2026-11-03
 
 ### Security (安全性更新)
