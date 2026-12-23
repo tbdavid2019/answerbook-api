@@ -15,7 +15,7 @@
 | 📖 單詞學習 | GRE/TOEFL/IELTS/GMAT/SAT 詞彙 API | `/words/*` |
 | 🔐 工具類 | 隨機密碼生成器 | `/RandomPassword` |
 | 📜 詩籤類 | 唐詩、日本淺草籤、泰戈爾飛鳥集 | `/TangPoetry`, `/TempleOracleJP`, `/StrayBirds` |
-| 📊 市場數據 | S&P 500、Nasdaq、台股等 | `/SP500`, `/nasdaq100` 等 |
+| 📊 市場數據 | S&P 500、Nasdaq、台股、跨資產 ETF／期貨／外匯（85 宇宙／191 KV 鍵） | `/SP500`, `/nasdaq100`, `/US_SECTOR_ETF`, `/ENERGY_FUTURES`, `/MAJOR_FX` 等 |
 
 ---
 

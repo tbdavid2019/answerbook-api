@@ -10,7 +10,7 @@ All notable changes to this project will be documented in this file.
     - **ETF**：`/US_SECTOR_ETF`、`/BOND_ETF`、`/COMMODITY_CRYPTO_ETF`、`/TW_POPULAR_ETF` 與別名。
     - **FUTURES**：`/ENERGY_FUTURES`、`/METALS_FUTURES`、`/AGRI_FUTURES`、`/INDEX_RATES_FUTURES` 與別名。
     - **FX**：`/MAJOR_FX`、`/ASIA_FX` 與別名。
-  - OpenAPI `info.version` 升級為 `1.2.0`，補齊 `test/index.spec.js` 跨資產路由與 `/doc` 驗證測試。
+  - OpenAPI `info.version` 升級為 `1.2.0`，補齊 `test/index.spec.js` 跨資產路由與 `/doc` 驗證測試，並同步更新 [`readme.md`](readme.md) 市場數據總覽。
 
 ## [v1.0.5] - 2026-12-20
 
