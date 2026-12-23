@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v1.0.6] - 2026-12-23
+
+### Added (新增)
+- **Swagger `/doc` 補齊 32 條全球跨資產 (`ETF` / `FUTURES` / `FX`) KV 路由**：
+  - 對齊 `stock-index-api` v1.6.0，完整註冊全部 85 個宇宙 / 191 個 KV keys：
+    - **ETF**：`/US_SECTOR_ETF`、`/BOND_ETF`、`/COMMODITY_CRYPTO_ETF`、`/TW_POPULAR_ETF` 與別名。
+    - **FUTURES**：`/ENERGY_FUTURES`、`/METALS_FUTURES`、`/AGRI_FUTURES`、`/INDEX_RATES_FUTURES` 與別名。
+    - **FX**：`/MAJOR_FX`、`/ASIA_FX` 與別名。
+  - OpenAPI `info.version` 升級為 `1.2.0`，補齊 `test/index.spec.js` 跨資產路由與 `/doc` 驗證測試。
+
 ## [v1.0.5] - 2026-12-20
 
 ### Added (新增)

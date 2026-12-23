@@ -73,6 +73,12 @@ describe('Answerbook API Tests', () => {
 					value = JSON.stringify([
 						{ num: 1, english: "Stray birds of summer come to my window...", chinese: "夏日裡離了群的鳥兒..." }
 					]);
+				} else if (key === 'ENERGY_FUTURES') {
+					value = JSON.stringify({ 'CL=F': 'WTI Crude Oil Futures (紐約輕原油連續合約)' });
+				} else if (key === 'MAJOR_FX') {
+					value = JSON.stringify({ 'DX-Y.NYB': 'US Dollar Index (DXY 美元指數)' });
+				} else if (key === 'US_SECTOR_ETF') {
+					value = JSON.stringify({ SPY: 'SPDR S&P 500 ETF Trust (標普500大盤)' });
 				}
 
 				if (value === null) return null;
@@ -284,6 +290,40 @@ describe('Answerbook API Tests', () => {
 
 			expect(response.status).toBe(204);
 			expect(response.headers.get('Access-Control-Allow-Origin')).toBe('*');
+		});
+	});
+
+	describe('Cross-Asset Market Data Routes (ETF / FUTURES / FX)', () => {
+		it('should serve ENERGY_FUTURES, MAJOR_FX, and US_SECTOR_ETF from KV', async () => {
+			for (const [path, key] of [
+				['/ENERGY_FUTURES', 'ENERGY_FUTURES'],
+				['/MAJOR_FX', 'MAJOR_FX'],
+				['/US_SECTOR_ETF', 'US_SECTOR_ETF']
+			]) {
+				const request = new Request(`http://example.com${path}`);
+				ctx = createExecutionContext();
+				const response = await worker.fetch(request, env, ctx);
+				await waitOnExecutionContext(ctx);
+				expect(response.status).toBe(200);
+				const data = await response.json();
+				expect(data).toHaveProperty(key);
+				expect(Object.keys(data[key]).length).toBeGreaterThan(0);
+			}
+		});
+
+		it('should expose cross-asset routes in OpenAPI /doc specification', async () => {
+			const request = new Request('http://example.com/doc');
+			ctx = createExecutionContext();
+			const response = await worker.fetch(request, env, ctx);
+			await waitOnExecutionContext(ctx);
+			expect(response.status).toBe(200);
+			const doc = await response.json();
+			expect(doc.paths).toHaveProperty('/ENERGY_FUTURES');
+			expect(doc.paths).toHaveProperty('/METALS_FUTURES');
+			expect(doc.paths).toHaveProperty('/MAJOR_FX');
+			expect(doc.paths).toHaveProperty('/ASIA_FX');
+			expect(doc.paths).toHaveProperty('/US_SECTOR_ETF');
+			expect(doc.paths).toHaveProperty('/TW_POPULAR_ETF');
 		});
 	});
 

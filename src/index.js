@@ -48,9 +48,9 @@ app.get('/', swaggerUI({ url: '/doc' }))
 app.doc('/doc', {
     openapi: '3.0.0',
     info: {
-        version: '1.1.0',
+        version: '1.2.0',
         title: 'AnswerBook API',
-        description: 'API for Book of Answers, Random Passwords, Market Data (75 global & Taiwan indices / 159 KV keys), and Vocabulary Learning'
+        description: 'API for Book of Answers, Random Passwords, Market Data (85 global equities, ETF, Futures & FX universes / 191 KV keys), and Vocabulary Learning'
     }
 })
 
@@ -350,6 +350,44 @@ const marketRoutes = [
     { path: '/EUROSTOXX50', key: 'EUROSTOXX50', desc: 'EURO STOXX 50 Data' },
     { path: '/SX5E', key: 'SX5E', desc: 'EURO STOXX 50 Data' },
     { path: '/STOXX50', key: 'STOXX50', desc: 'EURO STOXX 50 Data' },
+
+    // Global & Taiwan Cross-Asset ETFs
+    { path: '/US_SECTOR_ETF', key: 'US_SECTOR_ETF', desc: 'US Benchmark & S&P 11 Sector ETFs' },
+    { path: '/SECTOR_ETF', key: 'SECTOR_ETF', desc: 'US Benchmark & S&P 11 Sector ETFs' },
+    { path: '/US_ETF', key: 'US_ETF', desc: 'US Benchmark & S&P 11 Sector ETFs' },
+    { path: '/BOND_ETF', key: 'BOND_ETF', desc: 'US Treasury & Credit Bond ETFs' },
+    { path: '/BONDS_ETF', key: 'BONDS_ETF', desc: 'US Treasury & Credit Bond ETFs' },
+    { path: '/TREASURY_ETF', key: 'TREASURY_ETF', desc: 'US Treasury & Credit Bond ETFs' },
+    { path: '/COMMODITY_CRYPTO_ETF', key: 'COMMODITY_CRYPTO_ETF', desc: 'Commodity & Spot Crypto ETFs (GLD, USO, IBIT, ETHA)' },
+    { path: '/CROSS_ASSET_ETF', key: 'CROSS_ASSET_ETF', desc: 'Commodity & Spot Crypto ETFs (GLD, USO, IBIT, ETHA)' },
+    { path: '/COMMODITY_ETF', key: 'COMMODITY_ETF', desc: 'Commodity & Spot Crypto ETFs (GLD, USO, IBIT, ETHA)' },
+    { path: '/CRYPTO_ETF', key: 'CRYPTO_ETF', desc: 'Commodity & Spot Crypto ETFs (GLD, USO, IBIT, ETHA)' },
+    { path: '/TW_POPULAR_ETF', key: 'TW_POPULAR_ETF', desc: 'Taiwan Popular Listed ETFs (MOPS + Bond/US ETFs)' },
+    { path: '/TW_ETF', key: 'TW_ETF', desc: 'Taiwan Popular Listed ETFs (MOPS + Bond/US ETFs)' },
+    { path: '/TAIWAN_ETF', key: 'TAIWAN_ETF', desc: 'Taiwan Popular Listed ETFs (MOPS + Bond/US ETFs)' },
+
+    // Futures Continuous Contracts (Energy, Metals, Agriculture, Index & Rates)
+    { path: '/ENERGY_FUTURES', key: 'ENERGY_FUTURES', desc: 'Energy Futures (WTI, Brent, Natural Gas, Gasoline, Heating Oil)' },
+    { path: '/ENERGY', key: 'ENERGY', desc: 'Energy Futures (WTI, Brent, Natural Gas, Gasoline, Heating Oil)' },
+    { path: '/OIL_FUTURES', key: 'OIL_FUTURES', desc: 'Energy Futures (WTI, Brent, Natural Gas, Gasoline, Heating Oil)' },
+    { path: '/METALS_FUTURES', key: 'METALS_FUTURES', desc: 'Precious & Industrial Metals Futures (Gold, Silver, Copper, Platinum, Palladium)' },
+    { path: '/METALS', key: 'METALS', desc: 'Precious & Industrial Metals Futures (Gold, Silver, Copper, Platinum, Palladium)' },
+    { path: '/GOLD_FUTURES', key: 'GOLD_FUTURES', desc: 'Precious & Industrial Metals Futures (Gold, Silver, Copper, Platinum, Palladium)' },
+    { path: '/AGRI_FUTURES', key: 'AGRI_FUTURES', desc: 'Agriculture Futures (Corn, Wheat, Soybean, Coffee, Sugar, Cotton, Cocoa)' },
+    { path: '/AGRI', key: 'AGRI', desc: 'Agriculture Futures (Corn, Wheat, Soybean, Coffee, Sugar, Cotton, Cocoa)' },
+    { path: '/AGRICULTURE_FUTURES', key: 'AGRICULTURE_FUTURES', desc: 'Agriculture Futures (Corn, Wheat, Soybean, Coffee, Sugar, Cotton, Cocoa)' },
+    { path: '/INDEX_RATES_FUTURES', key: 'INDEX_RATES_FUTURES', desc: 'Equity Index, US Treasury Futures & VIX' },
+    { path: '/INDEX_FUTURES', key: 'INDEX_FUTURES', desc: 'Equity Index, US Treasury Futures & VIX' },
+    { path: '/RATES_FUTURES', key: 'RATES_FUTURES', desc: 'Equity Index, US Treasury Futures & VIX' },
+    { path: '/MACRO_FUTURES', key: 'MACRO_FUTURES', desc: 'Equity Index, US Treasury Futures & VIX' },
+
+    // Global & Asia Foreign Exchange (FX)
+    { path: '/MAJOR_FX', key: 'MAJOR_FX', desc: 'US Dollar Index (DXY) & G10 Major FX Pairs' },
+    { path: '/G10_FX', key: 'G10_FX', desc: 'US Dollar Index (DXY) & G10 Major FX Pairs' },
+    { path: '/FOREX_MAJOR', key: 'FOREX_MAJOR', desc: 'US Dollar Index (DXY) & G10 Major FX Pairs' },
+    { path: '/ASIA_FX', key: 'ASIA_FX', desc: 'Asia FX Pairs (USD/TWD, CNY, CNH, HKD, KRW, SGD, JPY/TWD)' },
+    { path: '/EM_ASIA_FX', key: 'EM_ASIA_FX', desc: 'Asia FX Pairs (USD/TWD, CNY, CNH, HKD, KRW, SGD, JPY/TWD)' },
+    { path: '/TW_FX', key: 'TW_FX', desc: 'Asia FX Pairs (USD/TWD, CNY, CNH, HKD, KRW, SGD, JPY/TWD)' },
 
 ]
 
